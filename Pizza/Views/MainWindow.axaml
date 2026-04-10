@@ -1,0 +1,91 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:AvaloniaApplication2.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="AvaloniaApplication2.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Width="400"
+        Height="600"
+        CanResize="False"
+        Background="Beige"
+        Icon="/Assets/avalonia-logo.ico"
+        Title="PizaOrder OOOREL">
+
+        <Window.Styles>
+		 <Style Selector="Border.Razm">
+			<Setter Property="BorderBrush" Value="#434b1b"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="2"/>
+         </Style>
+        <Style Selector="TextBlock.Ruzz">
+		 <Setter Property="Foreground" Value="#425e17"/>
+        </Style>
+		   <Style Selector="RadioButton.Mex">
+          <Setter Property="Foreground" Value="#556832"/>
+           </Style>
+    </Window.Styles>
+
+  <StackPanel Margin="10">
+        <Border BorderBrush="#304b26" BorderThickness="1" CornerRadius="2">
+		<TextBlock Text="Enter the data:" 
+                   FontSize="14"
+                   Foreground="#21421e"
+                   HorizontalAlignment="Center"
+                   VerticalAlignment="Top"/>
+        </Border>
+
+     <StackPanel Margin="10">
+		 <Border Classes="Razm">
+             <StackPanel>
+				<TextBlock Text="Last name:"
+                           HorizontalAlignment="Left"
+                           Classes="Ruzz" />
+                 <TextBox Watermark="Last name" Classes="clearButton" x:Name="LastNameBox"/>
+            </StackPanel>
+         </Border>
+     </StackPanel>
+
+      <StackPanel>
+          <Border Classes="Razm">
+	        <TextBlock Text="Choose a pizza:"
+                   Foreground="#21421e"
+                   HorizontalAlignment="Center"
+                   VerticalAlignment="Top"/>
+          </Border>
+      </StackPanel>
+
+      <StackPanel Margin="10">
+          <Border Classes="Razm">
+              <StackPanel>
+        <RadioButton Content="Min (250 Rub)" Classes="Mex" IsChecked="true" GroupName="Size" x:Name="SmallRadio"  IsCheckedChanged="UpdatePrice" />
+		<RadioButton Content="Medium (350 Rub)" Classes="Mex"  GroupName="Size" x:Name="MediumRadio"  IsCheckedChanged="UpdatePrice" />
+        <RadioButton Content="Max (600 Rub)" Classes="Mex"  GroupName="Size" x:Name="MaxRadio" IsCheckedChanged="UpdatePrice" />
+              </StackPanel>
+          </Border>
+      </StackPanel>
+
+
+      <StackPanel Margin="10">
+		  <Border Classes="Razm">
+			  <TextBlock Text="Additives:" Classes="Ruzz"
+                   HorizontalAlignment="Center"
+                   VerticalAlignment="Top"/>
+          </Border>
+      </StackPanel>
+
+      <StackPanel Margin="10">
+		  <Border Classes="Razm">
+			  <StackPanel>
+				 <CheckBox x:Name="CheeseCheck" Content="Cheese (+50 Rub)" Foreground="#556832" IsCheckedChanged="UpdatePrice" />
+                 <CheckBox x:Name="BaconCheck" Content="Bacon (+70 Rub)" Foreground="#556832" IsCheckedChanged="UpdatePrice"  /> 
+              </StackPanel>
+          </Border>
+
+          <Border Margin="10,170,10,10" Classes="Razm">
+			  <TextBlock x:Name="PriceText" Text="Total: 250 Rub" FontSize="18" Foreground="Green"/>
+          </Border>
+      </StackPanel>
+  </StackPanel>
+</Window>
